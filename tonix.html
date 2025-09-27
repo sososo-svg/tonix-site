@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tonix — Курсы по тонировке (Краснодар / Онлайн)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card:#0f0f10;
+      --muted:#9b9b9b;
+      --accent:#ff1f1f;
+      --accent-2:#e31b1b;
+      --glass: rgba(255,255,255,0.03);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,31,31,0.03), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(227,27,27,0.02), transparent),
+                  var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:80px;
+    }
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    /* HEADER */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 6px 24px rgba(227,27,27,0.15)}
+    .logo svg{filter:drop-shadow(0 4px 18px rgba(0,0,0,0.6))}
+    .brand h1{font-size:18px;margin:0;font-weight:700;letter-spacing:0.4px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:#fff;font-weight:600;cursor:pointer}
+    .btn.ghost{border-color:rgba(255,255,255,0.08)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:#1b0b0b}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 480px;gap:36px;align-items:center;padding:50px 0}
+    .hero .kicker{display:inline-block;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(255,31,31,0.12), rgba(227,27,27,0.08));color:var(--accent);font-weight:700;margin-bottom:18px}
+    .hero h2{font-size:40px;margin:0 0 18px;line-height:1.05}
+    .hero p{color:var(--muted);margin:0 0 22px}
+    .hero .actions{display:flex;gap:12px}
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:var(--card);padding:12px;border-radius:10px;min-width:120px}
+    .stat b{display:block;font-size:18px}
+
+    /* CAR CARD */
+    .card-car{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:18px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .car-stage{display:flex;flex-direction:column;gap:18px;align-items:center}
+    .car-visual{width:100%;height:300px;display:grid;place-items:center}
+    /* simple car SVG fit */
+    .car-visual svg{width:100%;height:auto;max-height:260px}
+
+    /* FEATURES */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+    .feature{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .feature h3{margin:0 0 8px}
+    .program{margin:28px 0;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* PRICING */
+    .pricing{display:flex;gap:18px;margin:28px 0}
+    .plan{flex:1;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,0,0,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .price{font-size:28px;font-weight:800;color:var(--accent)}
+
+    /* FAQ */
+    .faq{margin:28px 0}
+    .faq-item{background:var(--card);padding:14px;border-radius:10px;margin-bottom:10px}
+
+    footer{margin-top:40px;padding:18px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .car-visual{height:200px}
+    }
+
+    /* small interactions */
+    .btn:active{transform:translateY(1px)}
+    .pulse{animation:pulse 3s infinite}
+    @keyframes pulse{0%{box-shadow:0 8px 30px rgba(255,31,31,0.06)}50%{box-shadow:0 22px 60px rgba(255,31,31,0.08)}100%{box-shadow:0 8px 30px rgba(255,31,31,0.06)}}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.8));z-index:60}
+    .modal.open{display:flex}
+    .modal-card{width:100%;max-width:560px;background:#070707;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+    .input{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:#fff;margin-bottom:10px}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <!-- monogram T -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="white" fill-opacity="0.06"/>
+            <path d="M6 7v10a1 1 0 0 0 1 1h1V7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 7v10a1 1 0 0 1-1 1h-1V7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 7h6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Tonix</h1>
+          <p>Курсы по тонировке — Краснодар / Онлайн</p>
+        </div>
+      </div>
+      <nav>
+        <button class="btn ghost" onclick="scrollToSection('program')">Программа</button>
+        <button class="btn ghost" onclick="scrollToSection('pricing')">Цены</button>
+        <button class="btn primary pulse" onclick="openModal('signup')">Записаться</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="kicker">Tonix • Тонировка</span>
+          <h2>Научись зарабатывать на тонировке<br>с нуля — практический курс</h2>
+          <p>Офлайн в Краснодаре или полный онлайн-поток. Точные техники, разбор ошибок, первые клиенты уже после практики.</p>
+          <div class="actions">
+            <button class="btn primary" onclick="openModal('signup')">Записаться сейчас — 55 000 / 15 000</button>
+            <button class="btn" onclick="scrollToSection('program')">Посмотреть программу</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><span class="muted">Длительность</span><b>2 недели*</b></div>
+            <div class="stat"><span class="muted">Формат</span><b>Офлайн / Онлайн</b></div>
+            <div class="stat"><span class="muted">Город</span><b>Краснодар</b></div>
+          </div>
+        </div>
+
+        <aside class="card-car">
+          <div class="car-stage">
+            <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
+              <div>
+                <div style="font-size:13px;color:var(--muted)">Старт обучения</div>
+                <div style="font-weight:700;margin-top:6px">Следующий поток — скоро</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:12px;color:var(--muted)">Цена</div>
+                <div style="font-weight:800;font-size:18px;color:var(--accent)">офлайн 55 000 ₽</div>
+                <div style="font-size:13px;color:var(--muted)">онлайн 15 000 ₽</div>
+              </div>
+            </div>
+
+            <div class="car-visual">
+              <!-- stylized car SVG: simple, modern -->
+              <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Car illustration">
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="1">
+                    <stop offset="0" stop-color="#222"/>
+                    <stop offset="1" stop-color="#0a0a0a"/>
+                  </linearGradient>
+                  <linearGradient id="r1" x1="0" x2="1">
+                    <stop offset="0" stop-color="#ff1f1f"/>
+                    <stop offset="1" stop-color="#e31b1b"/>
+                  </linearGradient>
+                  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="18" flood-color="#000" flood-opacity="0.6"/>
+                  </filter>
+                </defs>
+
+                <!-- ground -->
+                <ellipse cx="400" cy="270" rx="320" ry="18" fill="rgba(0,0,0,0.55)" />
+
+                <!-- car body -->
+                <g filter="url(#shadow)">
+                  <rect x="80" y="120" rx="40" ry="40" width="640" height="90" fill="url(#g1)" />
+                  <path d="M130 120 Q220 60 380 76 Q520 88 660 86 Q700 86 720 110 L720 160 Q700 180 680 180 L140 180 Q110 180 100 160 Z" fill="#111" />
+
+                  <!-- windows (tinted) -->
+                  <path d="M220 100 Q320 70 420 82 Q520 94 620 90 L620 120 Q520 126 420 116 Q320 106 220 130 Z" fill="rgba(10,10,10,0.85)" stroke="rgba(255,255,255,0.03)" />
+
+                  <!-- red accent stripe -->
+                  <path d="M120 160 C200 150 300 150 380 160 C460 170 560 170 680 160" stroke="url(#r1)" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+                  <!-- wheels -->
+                  <circle cx="250" cy="200" r="34" fill="#030303" stroke="#1a1a1a" stroke-width="8" />
+                  <circle cx="550" cy="200" r="34" fill="#030303" stroke="#1a1a1a" stroke-width="8" />
+                  <circle cx="250" cy="200" r="12" fill="#222" />
+                  <circle cx="550" cy="200" r="12" fill="#222" />
+                </g>
+
+              </svg>
+            </div>
+
+            <div style="display:flex;gap:8px;width:100%;justify-content:space-between;align-items:center">
+              <div style="font-size:13px;color:var(--muted)">Опыт преподавателя</div>
+              <div style="font-weight:700">10+ лет в практике</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="grid" aria-label="Преимущества">
+        <div class="feature">
+          <h3>Практика на реальных авто</h3>
+          <p style="color:var(--muted)">Ты будешь тренироваться на машинах, а не на учебных заглушках. Ошибки и их исправление — часть курса.</p>
+        </div>
+        <div class="feature">
+          <h3>От теории к заказам</h3>
+          <p style="color:var(--muted)">Мы дадим скрипты для клиентов, цены и чек-лист для первого заказа.</p>
+        </div>
+        <div class="feature">
+          <h3>Поддержка после курса</h3>
+          <p style="color:var(--muted)">Чат с выпускниками и доступ к материалам после обучения.</p>
+        </div>
+      </section>
+
+      <section id="program" class="program">
+        <h3>Программа курса — черновик</h3>
+        <ol style="color:var(--muted);margin-top:10px">
+          <li><b>Введение.</b> Материалы, пленки, инструменты, безопасность.</li>
+          <li><b>Подготовка.</b> Мойка, обезжиривание, разметка.</li>
+          <li><b>Техника.</b> Наглаживание, резка, работа с кривыми поверхностями.</li>
+          <li><b>Практика.</b> Наклейка боковых, заднего, лобового стекла.</li>
+          <li><b>Ошибки.</b> Как исправлять пузыри, складки, пятна.</li>
+          <li><b>Бизнес.</b> Ценообразование, привлечение клиентов, упаковка услуги.</li>
+        </ol>
+      </section>
+
+      <section id="pricing" class="pricing">
+        <div class="plan">
+          <h4>Офлайн — Краснодар</h4>
+          <div class="price">55 000 ₽</div>
+          <p style="color:var(--muted)">Полное погружение, практика на реальных авто, максимум практики с мастером.</p>
+          <div style="margin-top:12px"><button class="btn primary" onclick="openModal('signup','offline')">Записаться офлайн</button></div>
+        </div>
+        <div class="plan">
+          <h4>Онлайн</h4>
+          <div class="price">15 000 ₽</div>
+          <p style="color:var(--muted)">Видео-уроки, демонстрации, поддержка куратора. Подходит, если ты не в Краснодаре.</p>
+          <div style="margin-top:12px"><button class="btn primary" onclick="openModal('signup','online')">Купить онлайн</button></div>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h3>Частые вопросы</h3>
+        <div class="faq-item"><b>У меня нет опыта — подойдёт?</b><div style="color:var(--muted);margin-top:6px">Да. Курс рассчитан на новичков с пошаговыми инструкциями.</div></div>
+        <div class="faq-item"><b>Сколько нужно вложить дополнительно?</b><div style="color:var(--muted);margin-top:6px">Базовый набор — инструменты и плёнка — примерно 10–25 тыс. ₽ в зависимости от выбора.</div></div>
+        <div class="faq-item"><b>Есть ли гарантия?</b><div style="color:var(--muted);margin-top:6px">Мы не обещаем работу — но даём навыки и поддержку. Большинство студентов берут первые заказы в течение месяца.</div></div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© Tonix — Курсы по тонировке • Краснодар</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="btn ghost" onclick="openModal('signup')">Оставить заявку</button>
+        <div style="font-size:12px;color:var(--muted)">Телеграм/Ватсап: +7••••••</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title">Оставить заявку</h3>
+      <p style="color:var(--muted);margin-top:6px">Мы свяжемся в течение рабочего дня. Укажи, пожалуйста, как с тобой связаться.</p>
+      <input class="input" id="name" placeholder="Имя" />
+      <input class="input" id="phone" placeholder="Телефон или мессенджер" />
+      <select id="format" class="input">
+        <option value="">Выбери формат</option>
+        <option value="offline">Офлайн — Краснодар (55 000 ₽)</option>
+        <option value="online">Онлайн (15 000 ₽)</option>
+      </select>
+      <textarea id="note" class="input" placeholder="Кратко: когда удобно, вопрос, пожелание" rows="3"></textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn ghost" onclick="closeModal()">Отмена</button>
+        <button class="btn primary" onclick="submitForm()">Отправить заявку</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function openModal(type){
+      document.getElementById('modal').classList.add('open');
+      const title = document.getElementById('modal-title');
+      if(type==='offline'){
+        document.getElementById('format').value='offline';
+        title.textContent='Запись на офлайн — Краснодар';
+      } else if(type==='online'){
+        document.getElementById('format').value='online';
+        title.textContent='Покупка онлайн-курса';
+      } else {
+        title.textContent='Оставить заявку';
+      }
+      document.body.style.overflow='hidden';
+    }
+    function closeModal(){
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow='auto';
+    }
+    function submitForm(){
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const format = document.getElementById('format').value;
+      if(!name || !phone){
+        alert('Заполни имя и телефон — без этого менеджеру сложно связаться.');
+        return;
+      }
+      // Здесь можно заменить на отправку запроса на сервер
+      console.log('lead', {name, phone, format, note:document.getElementById('note').value});
+      closeModal();
+      setTimeout(()=>alert('Заявка отправлена — мы свяжемся в ближайшее время.'),200);
+    }
+
+    // close modal on outside click or Esc
+    document.getElementById('modal').addEventListener('click', (e)=>{ if(e.target.id==='modal') closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+  </script>
+</body>
+</html>
